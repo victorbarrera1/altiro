@@ -332,5 +332,20 @@ def dte(
     _salida(r, f"{r['estado']}: {r['descripcion']}\n{r['tipo']} N° {r['folio']} de {r['emisor']}")
 
 
+# MCP ---------------------------------------------------------------------------
+
+
+@app.command()
+def mcp(
+    transporte: Annotated[
+        str, typer.Option("--transporte", help="stdio (por defecto) o streamable-http.")
+    ] = "stdio",
+):
+    """Inicia el servidor MCP para Claude, Codex, Cursor y otros agentes."""
+    from altiro.server import servidor
+
+    servidor.run(transport=transporte)  # type: ignore[arg-type]
+
+
 if __name__ == "__main__":  # pragma: no cover
     app()
