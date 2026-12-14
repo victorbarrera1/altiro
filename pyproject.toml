@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "altiro"
+version = "0.1.0"
+description = "Datos de Chile para humanos y agentes de IA: RUT, UF, UTM, dólar, feriados, días hábiles, Mercado Público y SII. CLI + servidor MCP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Víctor Barrera" }]
+keywords = ["chile", "mcp", "rut", "uf", "utm", "feriados", "mercado-publico", "sii", "agentes", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "httpx>=0.27",
+    "holidays>=0.60",
+    "mcp>=2.0,<3",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+sii = ["cryptography>=42", "lxml>=5"]
+
+[project.scripts]
+altiro = "altiro.cli:app"
+
+[project.urls]
+Repository = "https://github.com/victorbarrera1/altiro"
+Issues = "https://github.com/victorbarrera1/altiro/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "respx>=0.21", "ruff>=0.6", "cryptography>=42", "lxml>=5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/altiro"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
