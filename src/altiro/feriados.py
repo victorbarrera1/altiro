@@ -115,7 +115,9 @@ def proximos_feriados(
     return salida[:cantidad]
 
 
-def es_dia_habil(fecha: date, tipo: TipoPlazo = "administrativo", region: str | None = None) -> bool:
+def es_dia_habil(
+    fecha: date, tipo: TipoPlazo = "administrativo", region: str | None = None
+) -> bool:
     """True si la fecha cuenta como día hábil para ese tipo de plazo."""
     if tipo == "corrido":
         return True

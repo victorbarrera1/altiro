@@ -27,7 +27,9 @@ def test_validos(texto):
     assert rut.es_valido(texto)
 
 
-@pytest.mark.parametrize("texto", ["12.345.678-4", "abc", "", "0-0", "1234567890-1", "12.345.678-X"])
+@pytest.mark.parametrize(
+    "texto", ["12.345.678-4", "abc", "", "0-0", "1234567890-1", "12.345.678-X"]
+)
 def test_invalidos(texto):
     assert not rut.es_valido(texto)
 
