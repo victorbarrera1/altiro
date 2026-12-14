@@ -59,6 +59,11 @@ class Feriado:
         return d
 
 
+def nombre_dia(fecha: date) -> str:
+    """Nombre del día de la semana en español: lunes, martes…"""
+    return _DIAS[fecha.weekday()]
+
+
 def _normalizar_region(region: str | None) -> str | None:
     if region is None or region == "":
         return None
@@ -87,7 +92,7 @@ def feriados(anio: int, region: str | None = None) -> list[Feriado]:
             Feriado(
                 fecha=fecha,
                 nombre=nombre,
-                dia_semana=_DIAS[fecha.weekday()],
+                dia_semana=nombre_dia(fecha),
                 irrenunciable=(fecha.month, fecha.day) in _IRRENUNCIABLES,
             )
         )
