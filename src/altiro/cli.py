@@ -26,7 +26,6 @@ _PLURAL = {
     "judicial": "hábiles judiciales",
     "corrido": "corridos",
 }
-_DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 
 FechaOpt = Annotated[
     str | None, typer.Option("--fecha", "-f", help="Fecha AAAA-MM-DD (por defecto, hoy).")
@@ -252,7 +251,7 @@ def plazo(
     """Fecha en que vence un plazo de N días hábiles."""
     d = _fecha(desde)
     vence = fer.sumar_dias_habiles(d, dias, tipo, region)  # type: ignore[arg-type]
-    dia = _DIAS[vence.weekday()]
+    dia = fer.nombre_dia(vence)
     _salida(
         {"desde": d, "dias": dias, "tipo": tipo, "vence": vence},
         f"Vence el {dia} {vence:%d-%m-%Y} ({dias} días {_PLURAL.get(tipo, tipo)} "
@@ -331,6 +330,21 @@ def dte(
     except (SIIError, rut_mod.RutInvalido) as e:
         _error(str(e))
     _salida(r, f"{r['estado']}: {r['descripcion']}\n{r['tipo']} N° {r['folio']} de {r['emisor']}")
+
+
+# MCP ---------------------------------------------------------------------------
+
+
+@app.command()
+def mcp(
+    transporte: Annotated[
+        str, typer.Option("--transporte", help="stdio (por defecto) o streamable-http.")
+    ] = "stdio",
+):
+    """Inicia el servidor MCP para Claude, Codex, Cursor y otros agentes."""
+    from altiro.server import servidor
+
+    servidor.run(transport=transporte)  # type: ignore[arg-type]
 
 
 if __name__ == "__main__":  # pragma: no cover
