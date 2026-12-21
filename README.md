@@ -15,6 +15,8 @@ uvx altiro uf
 
 Eso es todo: sin instalar nada más que [uv](https://docs.astral.sh/uv/).
 
+`altiro` todavía no está en PyPI. Mientras tanto, pruébalo desde GitHub: `uvx --from git+https://github.com/victorbarrera1/altiro altiro uf`.
+
 > *English summary below.*
 
 ## ¿Por qué?
